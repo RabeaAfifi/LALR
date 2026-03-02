@@ -1,0 +1,30 @@
+# Arithmetic Expression Grammar
+# Rules define how expressions (E) can be formed
+
+E -> E + E
+E -> E - E
+E -> - E
+E -> E * E
+E -> E / E
+E -> E ^ E
+E -> ( E )
+E -> NUM
+E -> ID
+
+# Precedence & Associativity
+# Format: operator, priority (lower = higher precedence), associativity (L/R)
+#
+# ^      10  R   (exponentiation, right-associative)
+# una-   20      (unary minus)
+# /      30  L   (division)
+# *      30  L   (multiplication)
+# -      40  L   (subtraction)
+# +      40  L   (addition)
+
+# Example programs:
+# 5 + 8 ^ 2
+# 4 + 1 + 5
+# 5 * x + 2
+# 5 * ( x + 2 )
+# 5 ^ 7 ^ 2
+# 5 - 3 * 2 / 4 + 6

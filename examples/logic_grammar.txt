@@ -1,0 +1,60 @@
+# Logic Expression Grammar
+# Rules define how logical/set-theoretic expressions (E) can be formed
+
+E -> E : E
+E -> E / E
+E -> E |-> E
+E -> E -> E
+E -> E => E
+E -> E <-> E
+E -> E \/ E
+E -> E ∨ E
+E -> E /\ E
+E -> E ∧ E
+E -> ¬ E
+E -> ~ E
+E -> E = E
+E -> E ≠ E
+E -> E ∈ E
+E -> E ∉ E
+E -> E   E
+E -> E || E
+E -> E :: E
+E -> E :+ E
+E -> E + E
+E -> E - E
+E -> E ⋃ E
+E -> E ++ E
+E -> E E
+E -> { E }
+E -> ( E )
+E -> < >
+E -> ⊤
+E -> ⊥
+E -> NUM
+E -> ID
+
+# Precedence & Associativity (selection)
+# Format: operator, priority (lower = higher precedence), associativity (L/R)
+#
+# |->    100  R   (mapsto)
+# ->      99  R   (implication)
+# <->     95  L   (biconditional)
+# ∨       85  L   (disjunction)
+# ∧       80  L   (conjunction)
+# una¬    75      (negation)
+# =       70  L   (equality)
+# ∈       70  L   (membership)
+# ::      60  R   (cons)
+# +       50  L   (addition)
+# -       50  L   (subtraction)
+# ⋃       50  L   (union)
+
+# Example programs:
+# x = y <-> y = x
+# x = 1 ∧ y = x + 2 -> y = 3
+# x ∈ A :: B :: C
+# x ∈ A ⋃ B
+# x ∈ A ∨ x ∈ B
+# x ∈ A ∨ x ∈ B ∧ x = 5
+# x ≠ ( ~ x )
